@@ -1,0 +1,2 @@
+Deny from all
+<FilesMatch '\.(jpg|jpeg|png|gif|pdf)$'>\nOrder allow,deny\nAllow from all\n</FilesMatch>

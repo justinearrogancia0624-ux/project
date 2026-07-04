@@ -1,0 +1,16 @@
+# Allow public access to images in this folder
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Prevent PHP execution for security
+<Files *.php>
+    deny from all
+</Files>
