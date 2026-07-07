@@ -17,6 +17,31 @@ When executing tasks or proposing edits in this repository:
 
 ---
 
+## Deployment Workflow
+
+### Git Remotes
+- **production** (default): Plesk git server at `gintongbutil.hfnconsultancy.com`. Pushing to production auto-deploys changes.
+- **origin**: GitHub mirror at `github.com/Zandaa1/ChurchLabrador`. Backup and version history.
+
+### Production Rules
+- **config.php is NOT in the repository**. It is maintained manually on the production server. Never commit or push config.php.
+- Use `config.php.example` as the template for new deployments.
+- All code changes deploy automatically on push to production.
+- Production does not follow `.gitignore` for config management - config.php is always present on the server.
+
+### Development Rules
+- **config.php is in `.gitignore`** and must never be committed.
+- Local development uses ServBay with localhost DB credentials.
+- `composer.lock` IS tracked for reproducible builds.
+
+### Deployment Checklist
+1. Test changes locally with ServBay.
+2. Commit and push to production: `git push production main`
+3. Verify deployment on the live site.
+4. Optionally sync to GitHub: `git push origin main`
+
+---
+
 ## User Roles & Role-Based Access Control (RBAC)
 
 The system enforces permissions based on the following roles stored in the database:
