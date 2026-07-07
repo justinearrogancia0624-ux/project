@@ -9,3 +9,5 @@ gha-creds-*.json
 *.sql
 *.psd
 .worktrees/
+config.php
+composer.lock
