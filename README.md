@@ -89,8 +89,8 @@ The application is a monolithic LAMP-stack platform optimized for high-density d
 
 ## Setup & Migration
 
-1. **Environment**: PHP 8.1+, MySQL 8.0+.
-2. **Database**: Import latest `.sql` from `context/` for the current schema.
+1. **Environment**: PHP 8.2+ with `mysqli` and `mbstring`, and MySQL 8.0+.
+2. **Database**: Import the current parish schema from a database backup. Copy `config.php.example` to `config.php` and set your local database credentials.
 3. **Dependencies**: Run `composer install` to fetch 2FA and QR components.
 4. **Permissions**: Ensure `uploads/` is writable by the web server.
 

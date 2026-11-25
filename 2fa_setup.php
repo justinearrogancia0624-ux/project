@@ -7,10 +7,11 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
+use chillerlan\QRCode\QRCodeException;
 use RobThree\Auth\TwoFactorAuth;
 
-// Reverting to QRServerProvider as it's more compatible for simple img rendering
-$tfa = new TwoFactorAuth(new \RobThree\Auth\Providers\Qr\QRServerProvider(), 'San Isidro Labrador Parish');
+require_once __DIR__ . '/LocalTwoFactorQrProvider.php';
+$tfa = new TwoFactorAuth(new LocalTwoFactorQrProvider(), 'San Isidro Labrador Parish');
 
 $user_id = (int)$_SESSION['user_id'];
 $res = $conn->query("SELECT google_2fa_secret, google_2fa_enabled FROM users WHERE id = $user_id");
@@ -20,7 +21,10 @@ $error = '';
 $success = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['enable_2fa'])) {
+    $csrf_token = $_POST['csrf_token'] ?? null;
+    if (!is_string($csrf_token) || !csrf_validate($csrf_token)) {
+        $error = 'Invalid request token. Please refresh and try again.';
+    } elseif (isset($_POST['enable_2fa'])) {
         $secret = $_POST['secret'];
         $code = $_POST['code'];
         
@@ -50,9 +54,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Generate new secret if not enabled
-$new_secret = $user['google_2fa_secret'] ?? $tfa->createSecret();
-$qrCodeUrl = $tfa->getQRCodeImageAsDataUri($_SESSION['username'], $new_secret);
+$qrCodeUrl = null;
+if (!$user['google_2fa_enabled']) {
+    $new_secret = $user['google_2fa_secret'] ?? $tfa->createSecret();
+    try {
+        $qrCodeUrl = $tfa->getQRCodeImageAsDataUri($_SESSION['username'], $new_secret);
+    } catch (QRCodeException) {
+        error_log('Unable to render the local 2FA enrollment QR code.');
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -109,17 +119,20 @@ $qrCodeUrl = $tfa->getQRCodeImageAsDataUri($_SESSION['username'], $new_secret);
                     <?php else: ?>
                         <p class="text-muted mb-5">Enhance your account security by requiring a code from the Google Authenticator app on your smartphone.</p>
                         
-                        <div class="qr-code mb-5">
-                            <img src="<?= $qrCodeUrl ?>" alt="QR Code" style="width: 180px; height: 180px;">
-                        </div>
+                        <?php if ($qrCodeUrl !== null): ?>
+                            <div class="qr-code mb-5">
+                                <img src="<?= htmlspecialchars($qrCodeUrl, ENT_QUOTES, 'UTF-8') ?>" alt="Google Authenticator setup QR code" style="width: 180px; height: 180px;">
+                            </div>
+                        <?php endif; ?>
                         
                         <div class="alert alert-info text-start small rounded-4 p-4 mb-4">
                             <h6 class="fw-bold mb-3"><i class="bi bi-info-circle me-2"></i>Setup Steps:</h6>
                             <ol class="mb-0">
                                 <li class="mb-2">Install <strong>Google Authenticator</strong> from the Play Store or App Store.</li>
-                                <li class="mb-2">Scan the QR code above using the app.</li>
+                                <?php if ($qrCodeUrl !== null): ?>
+                                    <li class="mb-2">Scan the QR code above using the app, or enter the setup key below.</li>
+                                <?php endif; ?>
                                 <li class="mb-2">
-                                    <span class="text-decoration-underline" style="cursor: help;" title="Use this if your camera cannot scan the QR code">Can't scan the QR code?</span><br>
                                     Select <strong>"Enter a setup key"</strong> in the app and use:<br>
                                     <code class="bg-white px-2 py-1 rounded border mt-1 d-inline-block fw-bold text-dark fs-6" style="letter-spacing: 0.1em;"><?= chunk_split($new_secret, 4, ' ') ?></code>
                                 </li>
@@ -128,6 +141,7 @@ $qrCodeUrl = $tfa->getQRCodeImageAsDataUri($_SESSION['username'], $new_secret);
                         </div>
 
                         <form method="POST">
+                            <?= csrf_input() ?>
                             <input type="hidden" name="secret" value="<?= $new_secret ?>">
                             <div class="mb-4">
                                 <label class="form-label fw-bold small text-uppercase">Verification Code</label>
@@ -145,6 +159,7 @@ $qrCodeUrl = $tfa->getQRCodeImageAsDataUri($_SESSION['username'], $new_secret);
     <div class="modal fade" id="disable2faModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <form method="POST" class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <?= csrf_input() ?>
                 <div class="modal-header border-0 pb-0">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>

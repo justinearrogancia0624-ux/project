@@ -8,7 +8,8 @@ if (!isset($_SESSION['2fa_user_id'])) {
 }
 
 use RobThree\Auth\TwoFactorAuth;
-$tfa = new TwoFactorAuth(new \RobThree\Auth\Providers\Qr\GoogleChartsQrCodeProvider(), 'San Isidro Labrador Parish');
+require_once __DIR__ . '/LocalTwoFactorQrProvider.php';
+$tfa = new TwoFactorAuth(new LocalTwoFactorQrProvider(), 'San Isidro Labrador Parish');
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
