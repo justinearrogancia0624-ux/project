@@ -12,36 +12,6 @@ $user_role = $_SESSION['role'] ?? 'staff';
 $username = $_SESSION['username'] ?? 'User';
 $display_name = $_SESSION['full_name'] ?? $username;
 
-// Temporary Sentry verification control for administrators.
-$can_test_sentry = in_array($user_role, ['admin', 'superadmin'], true);
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['send_sentry_test'])) {
-    $token = $_POST['csrf_token'] ?? null;
-    if (!$can_test_sentry || !is_string($token) || !csrf_validate($token)) {
-        http_response_code(403);
-        exit('Access denied.');
-    }
-
-    if (time() - ($_SESSION['sentry_test_last_sent'] ?? 0) < 60) {
-        $result = ['warning', 'Wait a minute before sending another Sentry test.'];
-    } elseif (\Sentry\SentrySdk::getCurrentHub()->getClient() === null) {
-        $result = ['warning', 'Sentry is inactive. Check SENTRY_DSN in the production PHP configuration.'];
-    } else {
-        $_SESSION['sentry_test_last_sent'] = time();
-        $event_id = \Sentry\captureException(new MdappsDashboardSentryCheck('Synthetic dashboard test'));
-        $result = $event_id === null
-            ? ['warning', 'Sentry did not return an event ID. Check the production PHP error log.']
-            : ['success', 'Sentry test submitted. Look for event ' . $event_id . ' in mdapps Issues.'];
-    }
-
-    $_SESSION['sentry_test_result'] = $result;
-    header('Location: main.php', true, 303);
-    exit();
-}
-$sentry_test_result = $_SESSION['sentry_test_result'] ?? null;
-unset($_SESSION['sentry_test_result']);
-
-final class MdappsDashboardSentryCheck extends RuntimeException {}
-
 // Fetch Summary Stats
 $total_members = 0;
 $res = $conn->query("SELECT COUNT(*) as count FROM members WHERE is_deleted = 0");
@@ -177,20 +147,6 @@ if ($res && $res->num_rows > 0) {
             </header>
             
             <div class="p-4">
-                <?php if ($can_test_sentry): ?>
-                    <?php if ($sentry_test_result !== null): ?>
-                        <div class="alert alert-<?= htmlspecialchars($sentry_test_result[0]) ?>" role="status">
-                            <?= htmlspecialchars($sentry_test_result[1]) ?>
-                        </div>
-                    <?php endif; ?>
-                    <form method="post" action="main.php" class="mb-3">
-                        <?= csrf_input() ?>
-                        <button type="submit" name="send_sentry_test" class="btn btn-outline-secondary btn-sm rounded-pill">
-                            <i class="bi bi-bug me-1" aria-hidden="true"></i> Send Sentry test event
-                        </button>
-                    </form>
-                <?php endif; ?>
-
                 <?php if ($user_role === 'superadmin' && ((defined('DEBUG_SAMPLE_DATA_ENABLED') && DEBUG_SAMPLE_DATA_ENABLED) || ($sample_data_present))): ?>
                 <div class="alert alert-danger d-flex align-items-center gap-3 mb-4 shadow-sm border-0 py-3">
                     <i class="bi bi-exclamation-triangle-fill fs-3"></i>
