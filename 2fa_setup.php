@@ -59,8 +59,11 @@ if (!$user['google_2fa_enabled']) {
     $new_secret = $user['google_2fa_secret'] ?? $tfa->createSecret();
     try {
         $qrCodeUrl = $tfa->getQRCodeImageAsDataUri($_SESSION['username'], $new_secret);
-    } catch (QRCodeException) {
+    } catch (QRCodeException $exception) {
         error_log('Unable to render the local 2FA enrollment QR code.');
+        if (function_exists('report_application_exception')) {
+            report_application_exception($exception);
+        }
     }
 }
 ?>

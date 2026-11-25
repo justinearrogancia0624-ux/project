@@ -94,6 +94,23 @@ The application is a monolithic LAMP-stack platform optimized for high-density d
 3. **Dependencies**: Run `composer install` to fetch 2FA and QR components.
 4. **Permissions**: Ensure `uploads/` is writable by the web server.
 
+### Sentry error reporting
+
+1. Enable PHP's `curl` extension. The Plesk Git deployment includes the generated `vendor/` and loads Sentry through Composer's autoloader. When building a checkout without `vendor/`, run `composer install --no-dev --optimize-autoloader`.
+2. Set `SENTRY_DSN` to this application's PHP project DSN in the PHP worker environment. Set `SENTRY_ENVIRONMENT` to `production`, `staging`, or `local` as appropriate. Optionally set `SENTRY_RELEASE` to the deployed Git SHA.
+3. To report handled database connection errors from an existing installation, add `report_application_exception($e);` inside the database connection catch block in its `config.php`, using the caught exception variable. The example config includes this hook.
+4. From the application directory, with the same Sentry settings available to PHP CLI, run:
+
+   ```sh
+   php -r 'require "vendor/autoload.php"; trigger_error("Sentry setup check", E_USER_WARNING);'
+   ```
+
+   Check the project for a PHP warning in the configured environment. The event keeps the exception type and stack frames. Exception messages and arguments are redacted, and request and user collection are disabled.
+
+The SDK samples 100% of request traces in the `local` environment and 10% elsewhere. Traces use the PHP script filename. Handled database and QR rendering failures also emit a structured warning with the exception type.
+
+Leave `SENTRY_DSN` unset to disable reporting. Keep `config.php` out of Git.
+
 ---
 
 ## Guidelines for AI Developer Agents

@@ -39,6 +39,9 @@ try {
     // Set PHP timezone
     date_default_timezone_set('Asia/Manila');
 } catch (Exception $e) {
+    if (function_exists('report_application_exception')) {
+        report_application_exception($e);
+    }
     // If "Too many connections" or other hosting limits occur, show a clean message
     header('HTTP/1.1 503 Service Unavailable');
     ?>

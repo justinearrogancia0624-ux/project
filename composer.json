@@ -1,6 +1,10 @@
 {
     "require": {
         "robthree/twofactorauth": "^3.0",
-        "chillerlan/php-qrcode": "^6.0"
+        "chillerlan/php-qrcode": "^6.0",
+        "sentry/sentry": "^4"
+    },
+    "autoload": {
+        "files": ["sentry_bootstrap.php"]
     }
 }
