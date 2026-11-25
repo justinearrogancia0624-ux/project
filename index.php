@@ -1,4 +1,4 @@
-<?php 
+<?php
 session_start();
 include 'config.php';
 
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $reset_stmt = $conn->prepare("UPDATE users SET data_privacy_acknowledged = 0 WHERE id = ?");
                 $reset_stmt->bind_param("i", $row['id']);
                 $reset_stmt->execute();
-                
+
                 // Set session variable to 0 immediately to ensure sidebar detects it
                 $_SESSION['data_privacy_acknowledged'] = 0;
 
@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $_SESSION['2fa_full_name'] = $row['full_name'] ?: $row['username'];
                     $_SESSION['2fa_org_id'] = $row['org_id'];
                     $_SESSION['2fa_org_type'] = $row['org_type'];
-                    
+
                     header("Location: 2fa_verify.php");
                     exit();
                 }
@@ -97,6 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -106,17 +107,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Login | San Isidro Labrador Parish</title>
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
 </head>
+
 <body
     class="d-flex align-items-center"
-    style="min-height: 100vh; background-image: url('img/bg_login.png'); background-size: cover; background-position: center; background-repeat: no-repeat;"
->
+    style="min-height: 100vh; background-image: url('img/bg_login.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
     <div class="container-fluid">
         <div class="row justify-content-center">
             <div class="col-12 col-sm-8 col-md-6 col-lg-4">
                 <div class="card shadow-lg text-center">
                     <div class="card-body p-5">
                         <img src="img/logo_optimized.png" alt="Logo" class="mb-4" style="max-height: 80px; width: auto;">
-                        <h4 class="mb-4">Welcome</h4>
+                        <h4 class="mb-4">Hi there!</h4>
                         <?php if ($error): ?>
                             <div class="alert alert-danger" role="alert">
                                 <?= htmlspecialchars($error) ?>
@@ -145,4 +146,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <script src="js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
