@@ -117,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="card shadow-lg text-center">
                     <div class="card-body p-5">
                         <img src="img/logo_optimized.png" alt="Logo" class="mb-4" style="max-height: 80px; width: auto;">
-                        <h4 class="mb-4">Hi there!</h4>
+                        <h4 class="mb-4">Welcome</h4>
                         <?php if ($error): ?>
                             <div class="alert alert-danger" role="alert">
                                 <?= htmlspecialchars($error) ?>
