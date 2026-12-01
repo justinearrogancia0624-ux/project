@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/site_brand.php';
+
 /* Database credentials. */
 $is_localhost = (php_sapi_name() === 'cli' || ($_SERVER['REMOTE_ADDR'] ?? '') === '127.0.0.1' || ($_SERVER['REMOTE_ADDR'] ?? '') === '::1');
 
@@ -48,7 +50,7 @@ try {
     <!DOCTYPE html>
     <html>
     <head>
-        <title>Server Busy | San Isidro Labrador Parish</title>
+        <title>Server Busy | <?= SITE_NAME ?></title>
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <style>
             body { background: #f8fafc; display: flex; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; }

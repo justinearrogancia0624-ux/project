@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -17,7 +18,7 @@ if (!isset($_SESSION['user_id'])) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Blank Membership Form | San Isidro Labrador Parish</title>
+    <title>Blank Membership Form | <?= SITE_NAME ?></title>
     <style>
         @page {
             size: 215.9mm 330.2mm;

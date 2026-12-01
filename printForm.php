@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 use chillerlan\QRCode\QRCode;
@@ -65,7 +66,7 @@ while ($t = $train_res->fetch_assoc()) $trainings[] = $t;
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Member Profile | <?= htmlspecialchars($member['last_name']) ?> | San Isidro Labrador Parish</title>
+    <title>Member Profile | <?= htmlspecialchars($member['last_name']) ?> | <?= SITE_NAME ?></title>
     <style>
         @page {
             size: 215.9mm 330.2mm;

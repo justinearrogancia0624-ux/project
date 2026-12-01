@@ -1,5 +1,6 @@
 <?php 
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 // Redirect if already logged in
@@ -103,7 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
-    <title>Login | San Isidro Labrador Parish</title>
+    <title>Login | <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
 </head>
 <body
@@ -116,7 +117,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="card shadow-lg text-center">
                     <div class="card-body p-5">
                         <img src="img/logo_optimized.png" alt="Logo" class="mb-4" style="max-height: 80px; width: auto;">
-                        <h4 class="mb-4">Welcome</h4>
+                        <h1 class="h4 fw-bold mb-1"><?= SITE_ABBREVIATION ?></h1>
+                        <p class="text-muted mb-4"><?= SITE_ORGANIZATION ?></p>
                         <?php if ($error): ?>
                             <div class="alert alert-danger" role="alert">
                                 <?= htmlspecialchars($error) ?>

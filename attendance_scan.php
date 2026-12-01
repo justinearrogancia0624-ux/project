@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -37,7 +38,7 @@ if ($event_id > 0) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scanner | <?= $active_event ? htmlspecialchars($active_event['event_name']) : 'San Isidro Labrador Parish' ?></title>
+    <title>Scanner | <?= $active_event ? htmlspecialchars($active_event['event_name']) . ' | ' : '' ?><?= SITE_NAME ?></title>
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">

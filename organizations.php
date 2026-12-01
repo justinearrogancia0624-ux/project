@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -195,7 +196,7 @@ function get_paging_url($p) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Manage Commissions | San Isidro Labrador Parish</title>
+    <title>Manage Commissions | <?= SITE_NAME ?></title>
     <style>
         body { background-color: var(--bs-body-bg); color: var(--bs-body-color); font-family: 'Inter', system-ui, -apple-system, sans-serif; }
         
