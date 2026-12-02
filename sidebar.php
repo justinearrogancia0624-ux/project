@@ -159,7 +159,7 @@ if (isset($_SESSION['user_id'])) {
             <?php if (in_array($user_role, ['admin', 'superadmin'], true)): ?>
             <li>
                 <a href="organizations.php" class="nav-link <?= ($currentPage === 'organizations.php') ? 'active' : 'link-dark' ?>">
-                    <i class="bi bi-building"></i> Manage Commissions
+                    <i class="bi bi-building"></i> Manage District
                 </a>
             </li>
             <?php endif; ?>
