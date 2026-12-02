@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 use chillerlan\QRCode\QRCode;
@@ -41,7 +42,7 @@ log_transaction($conn, $_SESSION['user_id'], 'PRINT', 'ID_CARD', $member_id, "Pr
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Print ID Card | <?= htmlspecialchars($member['last_name']) ?></title>
+    <title>Print ID Card | <?= htmlspecialchars($member['last_name']) ?> | <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
     <style>

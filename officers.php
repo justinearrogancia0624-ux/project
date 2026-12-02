@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -82,7 +83,7 @@ if ($res) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>List of Officers | San Isidro Labrador Parish</title>
+    <title>List of Officers | <?= SITE_NAME ?></title>
     <style>
         :root {
             --phc-indigo: #4f46e5;

@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -21,7 +22,7 @@ $currentPage = 'inventory.php';
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Property Management | San Isidro Labrador Parish</title>
+    <title>Property Management | <?= SITE_NAME ?></title>
     <style>
         :root {
             --bs-body-bg: #f8f9fa;

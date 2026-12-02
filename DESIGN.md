@@ -1,5 +1,5 @@
 ---
-name: San Isidro Labrador Parish Profiling System
+name: MDAPPS - Malolos Diocesan Association of Parish Prex Secretariat
 description: A professional, high-fidelity PHP/MySQL membership management and attendance suite.
 colors:
   primary: "#4f46e5"
@@ -37,7 +37,7 @@ components:
     padding: 0.5rem 1.5rem
 ---
 
-# Design System: San Isidro Labrador Parish Profiling System
+# Design System: MDAPPS - Malolos Diocesan Association of Parish Prex Secretariat
 
 ## 1. Overview
 

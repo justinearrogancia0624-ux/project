@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -20,7 +21,7 @@ $currentPage = 'scrapped_properties.php';
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Scrapped Properties | San Isidro Labrador Parish</title>
+    <title>Scrapped Properties | <?= SITE_NAME ?></title>
     <style>
         body { background: #f8fafc; color: #1f2937; }
         .page-kicker { color: #64748b; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }

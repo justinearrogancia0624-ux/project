@@ -1,4 +1,4 @@
-# San Isidro Labrador Parish Profiling System (v1.2.0 Stable)
+# MDAPPS - Malolos Diocesan Association of Parish Prex Secretariat (v1.2.0 Stable)
 
 A professional, high-fidelity PHP/MySQL membership management and attendance suite designed for the San Isidro Labrador Parish Church - Malinta, Valenzuela City. Version 1.2.0 integrates an events management system, QR-based attendance tracking, officer leadership hierarchies, property inventory logging, and detailed administrative features.
 

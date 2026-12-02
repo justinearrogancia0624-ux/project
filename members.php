@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -162,7 +163,7 @@ function get_paging_url($p) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Members | San Isidro Labrador Parish</title>
+    <title>Members | <?= SITE_NAME ?></title>
     <style>
         .profile-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; }
         .fw-bold { font-weight: 700 !important; }

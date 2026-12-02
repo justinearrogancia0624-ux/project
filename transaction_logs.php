@@ -1,5 +1,6 @@
 <?php 
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -88,7 +89,7 @@ function get_filter_url($p, $u_id) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Transaction Logs | San Isidro Labrador Parish</title>
+    <title>Transaction Logs | <?= SITE_NAME ?></title>
     <style>
         @media print {
             @page { size: A4 landscape; margin: 0.5in; }

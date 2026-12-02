@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 require_once 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -262,7 +263,7 @@ if ($editing && $user_data['org_type']) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title><?= $editing ? 'Edit User' : 'Create User' ?> | San Isidro Labrador Parish</title>
+    <title><?= $editing ? 'Edit User' : 'Create User' ?> | <?= SITE_NAME ?></title>
     <style>
         :root {
             --phc-indigo: #4f46e5;

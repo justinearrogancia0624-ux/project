@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 use chillerlan\QRCode\QRCode;
@@ -300,7 +301,7 @@ if(empty($previous_orgs)) $previous_orgs[] = ['previous_org_name'=>'', 'year_sta
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/cropper.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Member Form | San Isidro Labrador Parish</title>
+    <title>Member Form | <?= SITE_NAME ?></title>
     <style>
         :root {
             --phc-indigo: #4f46e5;
