@@ -186,7 +186,7 @@ if ($res && $res->num_rows > 0) {
                             <div class="d-flex align-items-center">
                                 <div class="fs-1 me-3 opacity-75"><i class="bi bi-people-fill"></i></div>
                                 <div>
-                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Parish Members</h6>
+                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Prex Members</h6>
                                     <p class="fs-2 fw-bold mb-0"><?= $total_members ?></p>
                                 </div>
                             </div>
@@ -197,7 +197,7 @@ if ($res && $res->num_rows > 0) {
                             <div class="d-flex align-items-center">
                                 <div class="fs-1 me-3 opacity-75"><i class="bi bi-building"></i></div>
                                 <div>
-                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Commissions</h6>
+                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Vicariates</h6>
                                     <p class="fs-2 fw-bold mb-0"><?= $total_commissions ?></p>
                                 </div>
                             </div>
@@ -208,7 +208,7 @@ if ($res && $res->num_rows > 0) {
                             <div class="d-flex align-items-center">
                                 <div class="fs-1 me-3 opacity-75"><i class="bi bi-diagram-3-fill"></i></div>
                                 <div>
-                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Ministries / Orgs</h6>
+                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Parishes</h6>
                                     <p class="fs-2 fw-bold mb-0"><?= $total_ministries ?></p>
                                 </div>
                             </div>
@@ -219,7 +219,7 @@ if ($res && $res->num_rows > 0) {
 
                 <div class="mb-4">
                     <h4 class="fw-bold mb-1 d-flex align-items-center gap-2">
-                        <i class="bi bi-building"></i> Parish Commissions
+                        <i class="bi bi-building"></i> Vicariates
                     </h4>
                     <p class="text-muted small">Overview of major parish commissions and their primary member counts.</p>
                 </div>
@@ -247,7 +247,7 @@ if ($res && $res->num_rows > 0) {
 
                 <div class="mb-4">
                     <h4 class="fw-bold mb-1 d-flex align-items-center gap-2">
-                        <i class="bi bi-diagram-3"></i> Ministries & Organizations
+                        <i class="bi bi-diagram-3"></i> Parishes
                     </h4>
                     <p class="text-muted small">Specific groups categorized under commissions.</p>
                 </div>

@@ -86,7 +86,7 @@ if ($view_mode === 'detail') {
     $main_org = $main_org_res->fetch_assoc();
     if (!$main_org) { header("Location: organizations.php"); exit; }
 
-    // Ministries/Organizations
+    // Vicariates/Parishes Under this District
     $subs_res = $conn->query("SELECT * FROM organizations WHERE parent_id = $view_id AND is_deleted = 0 ORDER BY organization_name ASC");
     $subs = [];
     while ($s = $subs_res->fetch_assoc()) {
@@ -323,8 +323,8 @@ function get_paging_url($p) {
                 <div class="mb-4">
                     <div class="row align-items-center g-3">
                         <div class="col-md-6">
-                            <h1 class="fw-bold mb-1" style="color: var(--indigo-600);">Commissions</h1>
-                            <p class="text-muted mb-0 fs-5">A list of all commissions and their organizations.</p>
+                            <h1 class="fw-bold mb-1" style="color: var(--indigo-600);">District</h1>
+                            <p class="text-muted mb-0 fs-5">A list of all Vicariate and their Parishes.</p>
                         </div>
                         <div class="col-md-6">
                             <form method="GET" class="mb-3">
@@ -336,7 +336,7 @@ function get_paging_url($p) {
                             </form>
                             <div class="text-md-end">
                                 <button class="btn btn-primary rounded-pill px-4 shadow d-inline-flex align-items-center gap-2 fw-bold" type="button" onclick="openChoiceModal()">
-                                    <i class="bi bi-plus-lg"></i> Add New Commission/Group
+                                    <i class="bi bi-plus-lg"></i> Add new Vicariates/Parishes
                                 </button>
                             </div>
                         </div>
@@ -440,7 +440,7 @@ function get_paging_url($p) {
                                 <i class="bi bi-pencil me-1"></i> Rename
                             </button>
                         </div>
-                        <p class="text-muted mb-0 fs-5">Manage the ministries/organizations and people in this group.</p>
+                        <p class="text-muted mb-0 fs-5">Manage the Vicariates/Parishes and its members.</p>
                     </div>
                     <div class="col-auto d-flex gap-2">
                         <a href="officers.php?org_id=<?= $main_org['id'] ?>" class="btn btn-dark rounded-pill px-4 py-2 shadow d-flex align-items-center gap-2 fw-bold">
@@ -468,9 +468,9 @@ function get_paging_url($p) {
                         <!-- UNGROUPED HIGHLIGHT CARD -->
                         <div class="card card-ungrouped mb-5 shadow-lg position-relative overflow-hidden">
                             <div class="row align-items-center position-relative z-1">
-                                <div class="col-md-7">
-                                    <h2 class="fw-bold text-white mb-1">Members without a specific Ministry/Organization</h2>
-                                    <p class="mb-0 text-white-50">These people belong to the commission but haven't joined a specific ministry/organization yet.</p>
+                                <div class="col-md-7">  
+                                    <h2 class="fw-bold text-white mb-1">Members without a specific Vicariate/Parishes</h2>
+                                    <p class="mb-0 text-white-50">These people belong to the vicariate but haven't joined a specific parishes    yet.</p>
                                 </div>
                                 <div class="col-md-5 text-md-end mt-4 mt-md-0">
                                     <div class="d-flex flex-column align-items-md-end">
@@ -481,20 +481,20 @@ function get_paging_url($p) {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div>                                                      
 
                         <!-- GRID -->
                         <div class="mb-4">
-                            <h4 class="fw-bold text-uppercase" style="letter-spacing: 0.05em; color: var(--indigo-600);">Underlying Ministries/Organizations</h4>
+                            <h4 class="fw-bold text-uppercase" style="letter-spacing: 0.05em; color: var(--indigo-600);">Underlying Vicariates/Parishes</h4>
                             <hr class="w-25 border-primary border-3 opacity-100">
                         </div>
 
                         <?php if (empty($subs)): ?>
                             <div class="text-center py-5 text-muted bg-body rounded-4 border">
                                 <i class="bi bi-diagram-3 opacity-10" style="font-size: 6rem;"></i>
-                                <h4 class="mt-3 fw-bold">No ministries/organizations listed</h4>
-                                <p>You haven't added any specific ministries/organizations under this commission yet.</p>
-                                <button class="btn btn-primary rounded-pill mt-2 px-4" onclick="startAddSub(<?= $main_org['id'] ?>)">Add First Ministry/Organization</button>
+                                <h4 class="mt-3 fw-bold">No vicariates/parishes listed</h4>
+                                <p>You haven't added any specific vicariates/parishes under this district yet.</p>
+                                <button class="btn btn-primary rounded-pill mt-2 px-4" onclick="startAddSub(<?= $main_org['id'] ?>)">Add First Vicariate/Parish</button>
                             </div>
                         <?php else: ?>
                             <div class="row g-4">
@@ -548,7 +548,7 @@ function get_paging_url($p) {
                                         <thead class="table-light">
                                             <tr>
                                                 <th class="ps-4 py-3">Member Name</th>
-                                                <th>Assigned Ministry/Organization</th>
+                                                <th>Assigned Vicariate/Parish</th>
                                                 <th class="text-end pe-4">Options</th>
                                             </tr>
                                         </thead>
@@ -566,7 +566,7 @@ function get_paging_url($p) {
                                                     </td>
                                                     <td>
                                                         <?php if ($m['organization_name'] === $main_org['organization_name']): ?>
-                                                            <span class="badge rounded-pill bg-dark text-white px-3">NO MINISTRY / ORG</span>
+                                                            <span class="badge rounded-pill bg-dark text-white px-3">NO VICARIATE / PARISH</span>
                                                         <?php else: ?>
                                                             <span class="badge rounded-pill bg-indigo text-white px-3" style="background-color: var(--indigo-600);"><?= htmlspecialchars($m['organization_name']) ?></span>
                                                         <?php endif; ?>
@@ -590,12 +590,12 @@ function get_paging_url($p) {
                     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                         <div class="modal-content border-0 shadow-lg" style="border-radius: var(--radius-medium);">
                             <div class="modal-header bg-slate-900 text-white border-0 py-3 px-4" style="background-color: var(--slate-900);">
-                                <h5 class="modal-title fw-bold"><i class="bi bi-people-fill me-2 text-info"></i> People not in a specific Ministry/Organization</h5>
+                                <h5 class="modal-title fw-bold"><i class="bi bi-people-fill me-2 text-info"></i> People not in a specific Vicariate/Parish</h5>
                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                             </div>
                             <div class="modal-body p-0">
                                 <?php if(empty($ungrouped_members)): ?>
-                                    <div class="p-5 text-center text-muted">Everyone here is already part of a ministry/organization.</div>
+                                    <div class="p-5 text-center text-muted">Everyone here is already part of a vicariate/parish.</div>
                                 <?php else: ?>
                                     <ul class="list-group list-group-flush bg-transparent">
                                         <?php foreach ($ungrouped_members as $m): ?>
@@ -633,7 +633,7 @@ function get_paging_url($p) {
                             </div>
                             <div class="modal-body p-0">
                                 <?php if(empty($sub['members'])): ?>
-                                    <div class="p-5 text-center text-muted">No names have been added to this ministry/organization yet.</div>
+                                    <div class="p-5 text-center text-muted">No names have been added to this vicariate/parish yet.</div>
                                 <?php else: ?>
                                     <ul class="list-group list-group-flush bg-transparent">
                                         <?php foreach ($sub['members'] as $m): ?>
@@ -678,15 +678,15 @@ function get_paging_url($p) {
                         <div class="col-md-6">
                             <div class="card h-100 p-4 text-center border-2 shadow-sm bg-body" style="border-radius: var(--radius-medium); cursor:pointer; transition: all 0.2s;" onclick="startAdd('main')">
                                 <div class="display-3 text-primary mb-3"><i class="bi bi-building"></i></div>
-                                <h4 class="fw-bold">COMMISSION</h4>
-                                <p class="text-muted small mb-0">A high-level parent group (e.g. Commission on Liturgy).</p>
+                                <h4 class="fw-bold">VICARIATE</h4>
+                                <p class="text-muted small mb-0">A specific group that belongs to a District.</p>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="card h-100 p-4 text-center border-2 shadow-sm bg-body" style="border-radius: var(--radius-medium); cursor:pointer; transition: all 0.2s;" onclick="startAdd('sub')">
                                 <div class="display-3 text-success mb-3"><i class="bi bi-diagram-3"></i></div>
-                                <h4 class="fw-bold">MINISTRY/ORGANIZATION</h4>
-                                <p class="text-muted small mb-0">A specific group that belongs to a Commission.</p>
+                                <h4 class="fw-bold">PARISH</h4>
+                                <p class="text-muted small mb-0">A specific group that belongs to a Vicariate.</p>
                             </div>
                         </div>
                     </div>
@@ -709,17 +709,17 @@ function get_paging_url($p) {
                     <input type="hidden" name="org_id" id="modal_org_id" value="0">
                     <div class="mb-4">
                         <label class="form-label fw-bold small text-muted text-uppercase">Full Name / Title</label>
-                        <input type="text" name="organization_name" id="modal_org_name" class="form-control form-control-lg text-uppercase fw-bold shadow-sm" placeholder="e.g. MINISTRY OF LECTORS" required>
+                        <input type="text" name="organization_name" id="modal_org_name" class="form-control form-control-lg text-uppercase fw-bold shadow-sm" placeholder="e.g. VICARIATE OF SAN JOSE" required>
                     </div>
                     <div class="mb-2" id="parentSelectContainer">
-                        <label class="form-label fw-bold small text-primary text-uppercase">Belongs To (Commission)</label>
+                        <label class="form-label fw-bold small text-primary text-uppercase">Belongs To (Vicariate)</label>
                         <select name="parent_id" id="modal_parent_id" class="form-select form-select-lg border-primary border-opacity-25 bg-primary bg-opacity-10 fw-bold">
-                            <option value="">(This is a Commission)</option>
+                            <option value="">(This is a Vicariate)</option>
                             <?php foreach ($all_mains as $m): ?>
                                 <option value="<?= $m['id'] ?>"><?= htmlspecialchars($m['organization_name']) ?></option>
                             <?php endforeach; ?>
                         </select>
-                        <div class="form-text small mt-2">Selecting a commission helps keep our church records organized.</div>
+                        <div class="form-text small mt-2">Selecting a vicariate helps keep our church records organized.</div>
                     </div>
                 </div>
                 <div class="modal-footer bg-light border-0 py-3">
@@ -797,7 +797,7 @@ function get_paging_url($p) {
 
         function startAdd(type) {
             choiceModal.hide();
-            document.getElementById('modalTitle').innerText = (type === 'main') ? 'Create Commission' : 'Add Ministry/Organization';
+            document.getElementById('modalTitle').innerText = (type === 'main') ? 'Create Vicariate' : 'Add Vicariates/Parishes';
             document.getElementById('modal_org_id').value = 0;
             document.getElementById('modal_org_name').value = '';
             
