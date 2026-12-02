@@ -137,11 +137,11 @@ if (isset($_SESSION['user_id'])) {
             </li>
             <?php endif; ?>
             <?php if (in_array($user_role, ['superadmin', 'admin', 'head', 'stockman'], true)): ?>
-            <li>
+           <!--<li>
                 <a href="inventory.php" class="nav-link <?= ($currentPage === 'inventory.php') ? 'active' : 'link-dark' ?>">
                     <i class="bi bi-box-seam"></i> Property Management
                 </a>
-            </li>
+            </li> -->
             <?php endif; ?>
             <?php if ($user_role !== 'stockman'): ?>
             <li>
