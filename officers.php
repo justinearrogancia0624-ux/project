@@ -173,7 +173,7 @@ if ($res) {
                 
                 <div class="mb-4">
                     <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
-                        <i class="bi bi-building"></i> Parish Commissions
+                        <i class="bi bi-building"></i> Parish
                     </h4>
                 </div>
                 <div class="row g-3 mb-5">

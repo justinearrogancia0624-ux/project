@@ -374,7 +374,7 @@ function get_paging_url($p) {
                                             Options
                                         </button>
                                         <ul class="dropdown-menu shadow-lg border-0 rounded-4">
-                                            <li><button class="dropdown-item py-2" onclick='event.stopPropagation(); openOrgModal(<?= json_encode($c) ?>)'><i class="bi bi-pencil me-2"></i>Rename Commission</button></li>
+                                            <li><button class="dropdown-item py-2" onclick='event.stopPropagation(); openOrgModal(<?= json_encode($c) ?>)'><i class="bi bi-pencil me-2"></i>Rename Vicariate</button></li>
                                             <li><hr class="dropdown-divider"></li>
                                             <li><button class="dropdown-item text-danger py-2" onclick='event.stopPropagation(); confirmDelete(<?= $c['id'] ?>, "<?= addslashes($c['organization_name']) ?>", <?= $c['is_sample'] ?>)'><i class="bi bi-trash me-2"></i>Move to Archive</button></li>
                                         </ul>
@@ -394,7 +394,7 @@ function get_paging_url($p) {
                                     </div>
                                     <div class="col-7 ps-3">
                                         <div class="fw-bold fs-4"><?= $c['sub_count'] ?></div>
-                                        <div class="x-small text-muted text-uppercase fw-bold">Ministries / Orgs</div>
+                                        <div class="x-small text-muted text-uppercase fw-bold">Parishes</div>
                                     </div>
                                 </div>
 
@@ -448,14 +448,14 @@ function get_paging_url($p) {
                             <i class="bi bi-sort-numeric-down"></i> Fix Hierarchy
                         </a>
                         <button class="btn btn-primary rounded-pill px-4 py-2 shadow d-flex align-items-center gap-2 fw-bold" onclick="startAddSub(<?= $main_org['id'] ?>)">
-                            <i class="bi bi-plus-lg"></i> Add Ministry/Organization
+                            <i class="bi bi-plus-lg"></i> Add Parishes
                         </button>
                     </div>
                 </div>
 
                 <ul class="nav nav-tabs mb-5" id="orgTabs" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="structure-tab" data-bs-toggle="tab" data-bs-target="#structure" type="button" role="tab">Ministries / Orgs</button>
+                        <button class="nav-link active" id="structure-tab" data-bs-toggle="tab" data-bs-target="#structure" type="button" role="tab">Parishes</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="roster-tab" data-bs-toggle="tab" data-bs-target="#roster" type="button" role="tab">Roster (<?= count($roster_members) ?>)</button>
