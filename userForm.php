@@ -362,7 +362,7 @@ if ($editing && $user_data['org_type']) {
                             <div class="col-12" id="org-scope-section" style="display: none;">
                                 <div class="row g-3">
                                     <div class="col-md-6">
-                                        <label class="form-label small fw-bold text-muted text-uppercase">Scope Type</label>
+                                        <label class="form-label small fw-bold text-muted text-uppercase">DISTRICT</label>
                                         <select name="org_type" id="org_type" class="form-select rounded-pill px-3">
                                             <option value="">Select scope...</option>
                                             <option value="commission" <?= $user_data['org_type'] === 'commission' ? 'selected' : '' ?>>Vicariate</option>
@@ -370,7 +370,7 @@ if ($editing && $user_data['org_type']) {
                                         </select>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label small fw-bold text-muted text-uppercase">Assigned Scope Location</label>
+                                        <label class="form-label small fw-bold text-muted text-uppercase">PARISHES</label>
                                         <select name="org_id" id="org_id" class="form-select rounded-pill px-3">
                                             <option value="">Select location...</option>
                                             <?php foreach ($organizations as $org): ?>
