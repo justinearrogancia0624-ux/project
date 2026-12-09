@@ -364,7 +364,7 @@ if ($editing && $user_data['org_type']) {
                                     <div class="col-md-6">
                                         <label class="form-label small fw-bold text-muted text-uppercase">DISTRICT</label>
                                         <select name="org_type" id="org_type" class="form-select rounded-pill px-3">
-                                            <option value="">Select scope...</option>
+                                            <option value="">VICARIATE</option>
                                             <option value="commission" <?= $user_data['org_type'] === 'commission' ? 'selected' : '' ?>>Vicariate</option>
                                             <option value="organization" <?= $user_data['org_type'] === 'organization' ? 'selected' : '' ?>>Parish</option>
                                         </select>
