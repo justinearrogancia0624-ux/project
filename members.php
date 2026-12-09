@@ -279,7 +279,7 @@ function get_paging_url($p) {
                                 <th>Photo</th>
                                 <th>Name</th>
                                 <th>Contact</th>
-                                <th>Kawan</th>
+                                <!--<th>Kawan</th>-->
                                 <th>Primary PARISHES</th>
                                 <th>All PARISHES</th>
                                 <th class="text-end actions-column px-4">Actions</th>
@@ -310,7 +310,7 @@ function get_paging_url($p) {
                                             <div class="small text-muted d-print-none"><?= htmlspecialchars($row['email']) ?></div>
                                         </td>
                                         <td class="small"><?= htmlspecialchars($row['contact_no'] ?: 'N/A') ?></td>
-                                        <td><span class="badge bg-secondary"><?= htmlspecialchars($row['purok'] === 'NONE' ? 'NONE' : ($row['purok'] ?: 'N/A')) ?></span></td>
+                                      <!--  <td><span class="badge bg-secondary"><?= htmlspecialchars($row['purok'] === 'NONE' ? 'NONE' : ($row['purok'] ?: 'N/A')) ?></span></td-->
                                         <td><div class="fw-bold text-primary small"><?= htmlspecialchars($row['primary_org_name']) ?></div></td>
                                         <td>
                                             <ul class="list-unstyled mb-0 small">

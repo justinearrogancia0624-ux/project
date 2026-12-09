@@ -222,11 +222,11 @@ if ($res && $res->num_rows > 0) {
                     <h4 class="fw-bold mb-1 d-flex align-items-center gap-2">
                         <i class="bi bi-building"></i> Vicariates
                     </h4>
-                    <p class="text-muted small">Overview of major parish commissions and their primary member counts.</p>
+                    <p class="text-muted small">Overview of major Vicariates and their primary member counts.</p>
                 </div>
                 <div class="row g-3 mb-5">
                     <?php if (empty($commission_stats)): ?>
-                        <div class="col-12"><div class="alert alert-light text-center py-4 border-dashed">No commissions found.</div></div>
+                        <div class="col-12"><div class="alert alert-light text-center py-4 border-dashed">No Vicariates found.</div></div>
                     <?php else: ?>
                         <?php foreach ($commission_stats as $stat): ?>
                             <div class="col-sm-6 col-md-4 col-xl-3 mb-2">
@@ -250,11 +250,11 @@ if ($res && $res->num_rows > 0) {
                     <h4 class="fw-bold mb-1 d-flex align-items-center gap-2">
                         <i class="bi bi-diagram-3"></i> Parishes
                     </h4>
-                    <p class="text-muted small">Specific groups categorized under commissions.</p>
+                    <p class="text-muted small">Specific Parishes categorized under Vicariates.</p>
                 </div>
                 <div class="row g-3 mb-5">
                     <?php if (empty($ministry_stats)): ?>
-                        <div class="col-12"><div class="alert alert-light text-center py-4 border-dashed">No ministries or organizations found.</div></div>
+                        <div class="col-12"><div class="alert alert-light text-center py-4 border-dashed">No Parishes found.</div></div>
                     <?php else: ?>
                         <?php foreach ($ministry_stats as $stat): ?>
                             <div class="col-sm-6 col-md-4 col-xl-3 mb-2">

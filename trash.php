@@ -117,7 +117,7 @@ if ($res) {
                             <i class="bi bi-people me-1"></i> Members
                         </a>
                         <a href="trash.php?type=organizations" class="btn <?= $type === 'organizations' ? 'btn-white shadow-sm fw-bold' : 'btn-light border-0' ?> px-4">
-                            <i class="bi bi-building me-1"></i> Commissions/Ministries
+                            <i class="bi bi-building me-1"></i> Vicariates/Parishes
                         </a>
                     </div>
                 </div>
