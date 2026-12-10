@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -11,7 +12,7 @@ use chillerlan\QRCode\QRCodeException;
 use RobThree\Auth\TwoFactorAuth;
 
 require_once __DIR__ . '/LocalTwoFactorQrProvider.php';
-$tfa = new TwoFactorAuth(new LocalTwoFactorQrProvider(), 'San Isidro Labrador Parish');
+$tfa = new TwoFactorAuth(new LocalTwoFactorQrProvider(), SITE_ABBREVIATION);
 
 $user_id = (int)$_SESSION['user_id'];
 $res = $conn->query("SELECT google_2fa_secret, google_2fa_enabled FROM users WHERE id = $user_id");
@@ -77,7 +78,7 @@ if (!$user['google_2fa_enabled']) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Security Settings | San Isidro Labrador Parish</title>
+    <title>Security Settings | <?= SITE_NAME ?></title>
     <style>
         .tfa-card { border-radius: 24px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.05); max-width: 600px; margin: 0 auto; }
         .qr-code { background: #fff; padding: 20px; border-radius: 20px; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }

@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 require_once 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -262,7 +263,7 @@ if ($editing && $user_data['org_type']) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title><?= $editing ? 'Edit User' : 'Create User' ?> | San Isidro Labrador Parish</title>
+    <title><?= $editing ? 'Edit User' : 'Create User' ?> | <?= SITE_NAME ?></title>
     <style>
         :root {
             --phc-indigo: #4f46e5;
@@ -361,15 +362,15 @@ if ($editing && $user_data['org_type']) {
                             <div class="col-12" id="org-scope-section" style="display: none;">
                                 <div class="row g-3">
                                     <div class="col-md-6">
-                                        <label class="form-label small fw-bold text-muted text-uppercase">Scope Type</label>
+                                        <label class="form-label small fw-bold text-muted text-uppercase">DISTRICT</label>
                                         <select name="org_type" id="org_type" class="form-select rounded-pill px-3">
-                                            <option value="">Select scope...</option>
-                                            <option value="commission" <?= $user_data['org_type'] === 'commission' ? 'selected' : '' ?>>Commission</option>
-                                            <option value="organization" <?= $user_data['org_type'] === 'organization' ? 'selected' : '' ?>>Organization / Ministry</option>
+                                            <option value="">VICARIATE</option>
+                                            <option value="commission" <?= $user_data['org_type'] === 'commission' ? 'selected' : '' ?>>Vicariate</option>
+                                            <option value="organization" <?= $user_data['org_type'] === 'organization' ? 'selected' : '' ?>>Parish</option>
                                         </select>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label small fw-bold text-muted text-uppercase">Assigned Scope Location</label>
+                                        <label class="form-label small fw-bold text-muted text-uppercase">PARISHES</label>
                                         <select name="org_id" id="org_id" class="form-select rounded-pill px-3">
                                             <option value="">Select location...</option>
                                             <?php foreach ($organizations as $org): ?>

@@ -1,5 +1,6 @@
 <?php 
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -75,7 +76,7 @@ if ($res) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Trash Bin | San Isidro Labrador Parish</title>
+    <title>Trash Bin | <?= SITE_NAME ?></title>
     <style>
         @media print {
             @page { size: A4 landscape; margin: 0.5in; }
@@ -116,7 +117,7 @@ if ($res) {
                             <i class="bi bi-people me-1"></i> Members
                         </a>
                         <a href="trash.php?type=organizations" class="btn <?= $type === 'organizations' ? 'btn-white shadow-sm fw-bold' : 'btn-light border-0' ?> px-4">
-                            <i class="bi bi-building me-1"></i> Commissions/Ministries
+                            <i class="bi bi-building me-1"></i> Vicariates/Parishes
                         </a>
                     </div>
                 </div>

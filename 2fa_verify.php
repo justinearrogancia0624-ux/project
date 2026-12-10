@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['2fa_user_id'])) {
@@ -9,7 +10,7 @@ if (!isset($_SESSION['2fa_user_id'])) {
 
 use RobThree\Auth\TwoFactorAuth;
 require_once __DIR__ . '/LocalTwoFactorQrProvider.php';
-$tfa = new TwoFactorAuth(new LocalTwoFactorQrProvider(), 'San Isidro Labrador Parish');
+$tfa = new TwoFactorAuth(new LocalTwoFactorQrProvider(), SITE_ABBREVIATION);
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -66,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>2FA Verification | San Isidro Labrador Parish</title>
+    <title>2FA Verification | <?= SITE_NAME ?></title>
     <style>
         body { background: #f4f6f9; transition: background-color 0.3s; }
         .card { border-radius: 24px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }

@@ -1,5 +1,6 @@
 <?php 
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 $username = $_SESSION['username'] ?? 'User';
@@ -14,7 +15,7 @@ $user_role = $_SESSION['role'] ?? 'staff';
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Quick Guide | San Isidro Labrador Parish</title>
+    <title>Quick Guide | <?= SITE_NAME ?></title>
     <style>
         :root { --phc-indigo: #4f46e5; --phc-blue: #0d6efd; }
         body { background-color: #f8fafc; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
@@ -51,7 +52,7 @@ $user_role = $_SESSION['role'] ?? 'staff';
             <div class="p-4 p-lg-5 container" style="max-width: 900px;">
                 <div class="mb-4">
                     <h1 class="fw-black display-5 mb-2">Quick Start Guide</h1>
-                    <p class="text-muted fs-5">Common questions and operational rules for the San Isidro Labrador Parish Information System.</p>
+                    <p class="text-muted fs-5">Common questions and operational rules for <?= SITE_NAME ?>.</p>
                 </div>
 
                 <div class="accordion" id="mainGuideAccordion">

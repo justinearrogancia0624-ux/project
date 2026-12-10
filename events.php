@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -202,7 +203,7 @@ foreach ($org_rows as $o) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Events | San Isidro Labrador Parish</title>
+    <title>Manage Events | <?= SITE_NAME ?></title>
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">

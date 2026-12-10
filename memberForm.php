@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 use chillerlan\QRCode\QRCode;
@@ -300,7 +301,7 @@ if(empty($previous_orgs)) $previous_orgs[] = ['previous_org_name'=>'', 'year_sta
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/cropper.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Member Form | San Isidro Labrador Parish</title>
+    <title>Member Form | <?= SITE_NAME ?></title>
     <style>
         :root {
             --phc-indigo: #4f46e5;
@@ -527,9 +528,9 @@ if(empty($previous_orgs)) $previous_orgs[] = ['previous_org_name'=>'', 'year_sta
                                         <div class="col-md-4"><label class="form-label required-label">LAST NAME</label><input class="form-control text-uppercase" name="last_name" value="<?= htmlspecialchars($member['last_name']) ?>" required></div>
                                         <div class="col-md-4"><label class="form-label">NICKNAME</label><input class="form-control text-uppercase" name="nickname" value="<?= htmlspecialchars($member['nickname'] ?? '') ?>"></div>
                                         <div class="col-md-8"><label class="form-label">CURRENT ADDRESS</label><input class="form-control text-uppercase" name="current_address" value="<?= htmlspecialchars($member['current_address']) ?>"></div>
-                                        <div class="col-md-4"><label class="form-label required-label">KAWAN</label>
+                                     <!--   <div class="col-md-4"><label class="form-label required-label">KAWAN</label>
                                             <select class="form-select" name="purok" required>
-                                                <option value="" disabled <?= $member['purok']===''?'selected':'' ?>>Select Kawan</option>
+                                             <option value="" disabled <?= $member['purok']===''?'selected':'' ?>>Select Kawan</option>
                                                 <?php for($i=1;$i<=6;$i++): ?>
                                                     <option value="<?= $i ?>A" <?= $member['purok']==$i.'A'?'selected':'' ?>><?= $i ?>A</option>
                                                     <option value="<?= $i ?>B" <?= $member['purok']==$i.'B'?'selected':'' ?>><?= $i ?>B</option>
@@ -537,7 +538,7 @@ if(empty($previous_orgs)) $previous_orgs[] = ['previous_org_name'=>'', 'year_sta
                                                 <?php endfor; ?>
                                                 <option value="NONE" <?= $member['purok']=='NONE'?'selected':'' ?>>NONE</option>
                                             </select>
-                                        </div>
+                                        </div>-->
                                         <div class="col-md-4"><label class="form-label">CONTACT NO.</label><input class="form-control" name="contact_no" value="<?= htmlspecialchars($member['contact_no']) ?>"></div>
                                         <div class="col-md-4"><label class="form-label required-label">SEX</label>
                                             <select class="form-select" name="sex" required>
@@ -562,16 +563,16 @@ if(empty($previous_orgs)) $previous_orgs[] = ['previous_org_name'=>'', 'year_sta
                             <div><i class="bi bi-diagram-3"></i> PHC Organizational Membership</div>
                             <button type="button" class="btn btn-phc-primary btn-sm" onclick="addCurrentRow()"><i class="bi bi-plus-lg me-1"></i> Add Entry</button>
                         </div>
-                        <div class="bg-light px-4 py-2 border-bottom">
+                      <!--  <div class="bg-light px-4 py-2 border-bottom">
                             <small class="text-muted"><i class="bi bi-info-circle me-1"></i> Please specify your current organizations and mark one as your <strong>Primary</strong> involvement.</small>
-                        </div>
+                        </div>-->
                         <div class="card-body p-0">
                             <table class="table table-hover align-middle mb-0">
                                 <thead class="table-light small fw-bold">
                                     <tr>
-                                        <th>Commission</th>
-                                        <th class="text-center">Primary</th>
-                                        <th>Ministry/Organization</th>
+                                        <th>Vicariate</th>
+                                     <!--   <th class="text-center">Primary</th> -->
+                                        <th>Parish</th>
                                         <th style="width:120px">Start</th>
                                         <th style="width:120px">As of Year</th>
                                         <th style="width:60px">Years</th>
@@ -595,15 +596,16 @@ if(empty($previous_orgs)) $previous_orgs[] = ['previous_org_name'=>'', 'year_sta
                                     <tr>
                                        <td>
                                            <select class="form-select form-select-sm" onchange="updateSubOrgs(this)">
-                                               <option value="">Select Commission</option>
+                                               <option value="">Select Vicariate</option>
                                                <?php foreach($main_orgs as $m): ?>
                                                    <option value="<?= $m['id'] ?>" <?= $active_main==$m['id']?'selected':'' ?>><?= $m['organization_name'] ?></option>
                                                <?php endforeach; ?>
                                            </select>
                                        </td>
-                                       <td class="text-center"><input type="radio" name="primary_org_id" value="<?= $coid ?>" <?= $co['is_primary']?'checked':'' ?> required></td>
-                                       <td>                                            <select class="form-select form-select-sm sub-org-select" name="org_id[]" onchange="updatePrimaryVal(this)">
-                                                <option value="<?= $active_main ?: '' ?>"><?= $active_main ? ($conn->query("SELECT organization_name FROM organizations WHERE id=$active_main")->fetch_assoc()['organization_name'] ?? '') . ' (NO MINISTRY/ORGANIZATION)' : 'Select Ministry/Org' ?></option>
+                                     <!--  <td class="text-center"><input type="radio" name="primary_org_id" value="<?= $coid ?>" <?= $co['is_primary']?'checked':'' ?> required></td>
+                                     -->
+                                     <td>                                            <select class="form-select form-select-sm sub-org-select" name="org_id[]" onchange="updatePrimaryVal(this)">
+                                                <option value="<?= $active_main ?: '' ?>"><?= $active_main ? ($conn->query("SELECT organization_name FROM organizations WHERE id=$active_main")->fetch_assoc()['organization_name'] ?? '') . ' (NO MINISTRY/ORGANIZATION)' : 'Selelct Parish' ?></option>
                                                 <?php foreach($subs as $s): ?>
                                                     <option value="<?= $s['id'] ?>" <?= $coid==$s['id']?'selected':'' ?>><?= $s['organization_name'] ?></option>
                                                 <?php endforeach; ?>
@@ -638,14 +640,14 @@ if(empty($previous_orgs)) $previous_orgs[] = ['previous_org_name'=>'', 'year_sta
                     <!-- Previous Orgs -->
                     <div class="card shadow-sm">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <div><i class="bi bi-clock-history"></i> Previous Church Organizations</div>
+                            <div><i class="bi bi-clock-history"></i> Previous Parish</div>
                             <button type="button" class="btn btn-phc-primary btn-sm" onclick="addPrevRow()"><i class="bi bi-plus-lg me-1"></i> Add Entry</button>
                         </div>
                         <div class="card-body p-0">
                             <table class="table table-hover align-middle mb-0">
                                 <thead class="table-light small fw-bold">
                                     <tr>
-                                        <th>Organization Name</th>
+                                        <th>Parish Name</th>
                                         <th style="width:120px">Year Start</th>
                                         <th style="width:120px">Year End</th>
                                         <th>Officer Position</th>

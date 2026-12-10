@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -25,7 +26,7 @@ if (!in_array($user_role, ['admin', 'superadmin'], true)) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Manage Positions | San Isidro Labrador Parish</title>
+    <title>Manage Positions | <?= SITE_NAME ?></title>
     <style>
         .app-sidebar { width: 280px; transition: transform 0.25s ease; }
         .app-shell.sidebar-hidden .app-sidebar { transform: translateX(-280px); margin-right: -280px; }

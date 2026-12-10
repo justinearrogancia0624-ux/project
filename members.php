@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -162,7 +163,7 @@ function get_paging_url($p) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Members | San Isidro Labrador Parish</title>
+    <title>Members | <?= SITE_NAME ?></title>
     <style>
         .profile-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; }
         .fw-bold { font-weight: 700 !important; }
@@ -237,21 +238,21 @@ function get_paging_url($p) {
                     <div class="row g-3">
                         <div class="col-md-3">
                             <label class="small fw-bold text-muted mb-1 text-uppercase">Search Member</label>
-                            <input class="form-control" name="q" value="<?= htmlspecialchars($q) ?>" placeholder="Name, Contact, Kawan...">
+                            <input class="form-control" name="q" value="<?= htmlspecialchars($q) ?>" placeholder="Name, Contact...">
                         </div>
                         <div class="col-md-3">
-                            <label class="small fw-bold text-muted mb-1 text-uppercase">Commission</label>
+                            <label class="small fw-bold text-muted mb-1 text-uppercase">Vicariate</label>
                             <select class="form-select" name="main_org_id" onchange="this.form.submit()">
-                                <option value="0">All Commissions</option>
+                                <option value="0">All Vicariates</option>
                                 <?php foreach($main_orgs as $o): ?>
                                     <option value="<?= $o['id'] ?>" <?= $main_org_id == $o['id'] ? 'selected' : '' ?>><?= htmlspecialchars($o['organization_name']) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="small fw-bold text-muted mb-1 text-uppercase">Ministry/Organization</label>
+                            <label class="small fw-bold text-muted mb-1 text-uppercase">Parishes</label>
                             <select class="form-select" name="org_id" onchange="this.form.submit()" <?= $main_org_id <= 0 ? 'disabled' : '' ?>>
-                                <option value="0">All Ministries/Orgs</option>
+                                <option value="0">All Parishes</option>
                                 <?php foreach($sub_orgs as $o): ?>
                                     <option value="<?= $o['id'] ?>" <?= $org_id == $o['id'] ? 'selected' : '' ?>><?= htmlspecialchars($o['organization_name']) ?></option>
                                 <?php endforeach; ?>
@@ -260,7 +261,8 @@ function get_paging_url($p) {
                         <div class="col-md-3 d-flex align-items-end">
                             <div class="form-check form-switch mb-2">
                                 <input class="form-check-input" type="checkbox" name="primary_only" value="1" id="primaryOnly" <?= $primary_only ? 'checked' : '' ?> onchange="this.form.submit()">
-                                <label class="form-check-label small fw-bold text-muted" for="primaryOnly">PRIMARY ONLY</label>
+                                <!--<label class="form-check-label small fw-bold text-muted" for="primaryOnly">PRIMARY ONLY</label>
+                                -->
                             </div>
                         </div>
                     </div>
@@ -277,9 +279,9 @@ function get_paging_url($p) {
                                 <th>Photo</th>
                                 <th>Name</th>
                                 <th>Contact</th>
-                                <th>Kawan</th>
-                                <th>Primary Ministry/Organization</th>
-                                <th>All Organizations</th>
+                                <!--<th>Kawan</th>-->
+                                <th>Primary PARISHES</th>
+                                <th>All PARISHES</th>
                                 <th class="text-end actions-column px-4">Actions</th>
                             </tr>
                         </thead>
@@ -308,7 +310,7 @@ function get_paging_url($p) {
                                             <div class="small text-muted d-print-none"><?= htmlspecialchars($row['email']) ?></div>
                                         </td>
                                         <td class="small"><?= htmlspecialchars($row['contact_no'] ?: 'N/A') ?></td>
-                                        <td><span class="badge bg-secondary"><?= htmlspecialchars($row['purok'] === 'NONE' ? 'NONE' : ($row['purok'] ?: 'N/A')) ?></span></td>
+                                      <!--  <td><span class="badge bg-secondary"><?= htmlspecialchars($row['purok'] === 'NONE' ? 'NONE' : ($row['purok'] ?: 'N/A')) ?></span></td-->
                                         <td><div class="fw-bold text-primary small"><?= htmlspecialchars($row['primary_org_name']) ?></div></td>
                                         <td>
                                             <ul class="list-unstyled mb-0 small">

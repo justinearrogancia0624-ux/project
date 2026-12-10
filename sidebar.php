@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/site_brand.php';
+
 $currentPage = basename($_SERVER['PHP_SELF']);
 $user_role = $user_role ?? $_SESSION['role'] ?? 'staff';
 $username = $username ?? $_SESSION['username'] ?? 'User';
@@ -96,9 +98,9 @@ if (isset($_SESSION['user_id'])) {
         <div class="d-flex align-items-center mb-3 mb-md-0 me-md-auto">
             <a href="<?= ($user_role === 'stockman') ? 'inventory.php' : 'main.php' ?>" class="link-dark text-decoration-none d-flex align-items-center">
                 <img src="img/logo_optimized.png" alt="Logo" class="me-2" style="max-height: 45px; width: auto;">
-                <div class="lh-1">
-                    <div class="fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: -0.01em;">San Isidro Labrador Parish Church</div>
-                    <div class="text-muted" style="font-size: 0.65rem;">Gen. T. De Leon, Valenzuela City</div>
+                <div class="lh-sm">
+                    <div class="fw-bold small"><?= SITE_ABBREVIATION ?></div>
+                    <div class="text-muted small"><?= SITE_ORGANIZATION ?></div>
                 </div>
             </a>
         </div>
@@ -135,11 +137,11 @@ if (isset($_SESSION['user_id'])) {
             </li>
             <?php endif; ?>
             <?php if (in_array($user_role, ['superadmin', 'admin', 'head', 'stockman'], true)): ?>
-            <li>
+           <!--<li>
                 <a href="inventory.php" class="nav-link <?= ($currentPage === 'inventory.php') ? 'active' : 'link-dark' ?>">
                     <i class="bi bi-box-seam"></i> Property Management
                 </a>
-            </li>
+            </li> -->
             <?php endif; ?>
             <?php if ($user_role !== 'stockman'): ?>
             <li>
@@ -157,7 +159,7 @@ if (isset($_SESSION['user_id'])) {
             <?php if (in_array($user_role, ['admin', 'superadmin'], true)): ?>
             <li>
                 <a href="organizations.php" class="nav-link <?= ($currentPage === 'organizations.php') ? 'active' : 'link-dark' ?>">
-                    <i class="bi bi-building"></i> Manage Commissions
+                    <i class="bi bi-building"></i> Manage District
                 </a>
             </li>
             <?php endif; ?>

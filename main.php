@@ -1,5 +1,6 @@
 <?php 
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 // Redirect to login if not logged in
@@ -120,7 +121,7 @@ if ($res && $res->num_rows > 0) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Home | San Isidro Labrador Parish</title>
+    <title>Home | <?= SITE_NAME ?></title>
     <style>
         :root {
             --phc-indigo: #4f46e5;
@@ -186,7 +187,7 @@ if ($res && $res->num_rows > 0) {
                             <div class="d-flex align-items-center">
                                 <div class="fs-1 me-3 opacity-75"><i class="bi bi-people-fill"></i></div>
                                 <div>
-                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Parish Members</h6>
+                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Prex Members</h6>
                                     <p class="fs-2 fw-bold mb-0"><?= $total_members ?></p>
                                 </div>
                             </div>
@@ -197,7 +198,7 @@ if ($res && $res->num_rows > 0) {
                             <div class="d-flex align-items-center">
                                 <div class="fs-1 me-3 opacity-75"><i class="bi bi-building"></i></div>
                                 <div>
-                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Commissions</h6>
+                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Vicariates</h6>
                                     <p class="fs-2 fw-bold mb-0"><?= $total_commissions ?></p>
                                 </div>
                             </div>
@@ -208,7 +209,7 @@ if ($res && $res->num_rows > 0) {
                             <div class="d-flex align-items-center">
                                 <div class="fs-1 me-3 opacity-75"><i class="bi bi-diagram-3-fill"></i></div>
                                 <div>
-                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Ministries / Orgs</h6>
+                                    <h6 class="small fw-bold text-uppercase mb-1 opacity-75" style="letter-spacing: 0.05em;">Parishes</h6>
                                     <p class="fs-2 fw-bold mb-0"><?= $total_ministries ?></p>
                                 </div>
                             </div>
@@ -219,13 +220,13 @@ if ($res && $res->num_rows > 0) {
 
                 <div class="mb-4">
                     <h4 class="fw-bold mb-1 d-flex align-items-center gap-2">
-                        <i class="bi bi-building"></i> Parish Commissions
+                        <i class="bi bi-building"></i> Vicariates
                     </h4>
-                    <p class="text-muted small">Overview of major parish commissions and their primary member counts.</p>
+                    <p class="text-muted small">Overview of major Vicariates and their primary member counts.</p>
                 </div>
                 <div class="row g-3 mb-5">
                     <?php if (empty($commission_stats)): ?>
-                        <div class="col-12"><div class="alert alert-light text-center py-4 border-dashed">No commissions found.</div></div>
+                        <div class="col-12"><div class="alert alert-light text-center py-4 border-dashed">No Vicariates found.</div></div>
                     <?php else: ?>
                         <?php foreach ($commission_stats as $stat): ?>
                             <div class="col-sm-6 col-md-4 col-xl-3 mb-2">
@@ -247,13 +248,13 @@ if ($res && $res->num_rows > 0) {
 
                 <div class="mb-4">
                     <h4 class="fw-bold mb-1 d-flex align-items-center gap-2">
-                        <i class="bi bi-diagram-3"></i> Ministries & Organizations
+                        <i class="bi bi-diagram-3"></i> Parishes
                     </h4>
-                    <p class="text-muted small">Specific groups categorized under commissions.</p>
+                    <p class="text-muted small">Specific Parishes categorized under Vicariates.</p>
                 </div>
                 <div class="row g-3 mb-5">
                     <?php if (empty($ministry_stats)): ?>
-                        <div class="col-12"><div class="alert alert-light text-center py-4 border-dashed">No ministries or organizations found.</div></div>
+                        <div class="col-12"><div class="alert alert-light text-center py-4 border-dashed">No Parishes found.</div></div>
                     <?php else: ?>
                         <?php foreach ($ministry_stats as $stat): ?>
                             <div class="col-sm-6 col-md-4 col-xl-3 mb-2">

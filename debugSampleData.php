@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -266,7 +267,7 @@ $counts = $conn->query("SELECT
     <link rel="icon" type="image/png" href="img/favicon-32x32.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>Debug Suite | San Isidro Labrador Parish</title>
+    <title>Debug Suite | <?= SITE_NAME ?></title>
     <style>
         body { background: #f8fafc; font-family: 'Inter', sans-serif; }
         .stat-card { border-radius: 1.25rem; border: none; transition: transform 0.2s; }

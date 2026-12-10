@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/site_brand.php';
 include 'config.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -82,7 +83,7 @@ if ($res) {
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <title>List of Officers | San Isidro Labrador Parish</title>
+    <title>List of Officers | <?= SITE_NAME ?></title>
     <style>
         :root {
             --phc-indigo: #4f46e5;
@@ -161,7 +162,7 @@ if ($res) {
                             <i class="bi bi-person-badge text-primary"></i>
                             List of Officers
                         </h2>
-                        <p class="text-muted mb-0">Click on a commission or ministry to manage its current leadership hierarchy.</p>
+                        <p class="text-muted mb-0">Click on a Vicariate or Parish to manage its current leadership hierarchy.</p>
                     </div>
                     <div class="d-flex gap-2">
                         <a href="print_officers.php" target="_blank" class="btn btn-primary rounded-pill px-4 py-2 shadow-sm d-flex align-items-center justify-content-center gap-2">
@@ -172,12 +173,12 @@ if ($res) {
                 
                 <div class="mb-4">
                     <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
-                        <i class="bi bi-building"></i> Parish Commissions
+                        <i class="bi bi-building"></i> Vicariate
                     </h4>
                 </div>
                 <div class="row g-3 mb-5">
                     <?php if (empty($commission_stats)): ?>
-                        <div class="col-12"><div class="alert alert-light text-center py-4 border-dashed">No commissions found.</div></div>
+                        <div class="col-12"><div class="alert alert-light text-center py-4 border-dashed">No Vicariate found.</div></div>
                     <?php else: ?>
                         <?php foreach ($commission_stats as $stat): ?>
                             <div class="col-sm-6 col-md-4 col-xl-3">
@@ -211,7 +212,7 @@ if ($res) {
 
                 <div class="mb-4">
                     <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
-                        <i class="bi bi-diagram-3"></i> Ministries & Organizations
+                        <i class="bi bi-diagram-3"></i> Parishes
                     </h4>
                 </div>
                 <div class="row g-3 mb-5">
