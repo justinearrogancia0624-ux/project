@@ -139,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <i class="bi bi-box-arrow-in-right"></i> Log In
                             </button>
                         </form>
-                        <p class="mt-4 mb-0 text-muted small">&copy; HFN IT Consultancy 2026 Development Build</p>
+                        <p class="mt-4 mb-0 text-muted small">&copy; HELLO PO IT Consultancy 2026 Development Build</p>
                     </div>
                 </div>
             </div>
