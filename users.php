@@ -23,7 +23,7 @@ $message = '';
 // Handle Deletion / Deactivation
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_user'])) {
     if (!csrf_validate($_POST['csrf_token'] ?? null)) {
-        $message = "<div class='alert alert-danger rounded-4 shadow-sm'><i class='bi bi-exclamation-triangle me-2'></i>Invalid CSRF token.</div>";
+        $message = "<div class='alert alert-danger rounded-4 shadow-sm'><i class='bi bi-exclamation-triangle me-2'></i>Invaid CSRF token.</div>";
     } else {
         $admin_pass = $_POST['admin_password_confirm'] ?? '';
         $target_id = (int)($_POST['target_user_id'] ?? 0);
