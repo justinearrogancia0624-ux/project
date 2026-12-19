@@ -4,10 +4,10 @@ $is_localhost = (php_sapi_name() === 'cli' || ($_SERVER['REMOTE_ADDR'] ?? '') ==
 
 if ($is_localhost) {
     // Localhost settings
-    define('DB_SERVER', 'localhost');
-   define('DB_USERNAME', 'root');
-   define('DB_PASSWORD', '');
-   define('DB_NAME', 'churchLabrador');
+  define('DB_SERVER', 'localhost');
+    define('DB_USERNAME', 'root');
+    define('DB_PASSWORD', 'ServBay.dev');
+    define('DB_NAME', 'mdappsdb');
 } else {
     // Hosting provider settings (Replace with your actual hosting details)
     define('DB_SERVER', 'localhost');
