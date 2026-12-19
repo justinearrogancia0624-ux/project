@@ -176,13 +176,14 @@ if (isset($_SESSION['user_id'])) {
                     <i class="bi bi-list-columns"></i> Transaction Logs
                 </a>
             </li>
-            <?php endif; ?>
+         <!--   <?php endif; ?>
             <?php if (in_array($user_role, ['admin', 'superadmin', 'stockman'], true)): ?>
             <li>
                 <a href="scrapped_properties.php" class="nav-link <?= ($currentPage === 'scrapped_properties.php') ? 'active' : 'link-dark' ?>">
                     <i class="bi bi-trash"></i> Scrapped Properties
                 </a>
-            </li>
+            </li> 
+            -->
             <?php endif; ?>
             <?php if (in_array($user_role, ['admin', 'superadmin'], true)): ?>
             <li>
